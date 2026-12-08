@@ -1,0 +1,244 @@
+:root {
+  --bg: #f4f6f9; --panel: #fff; --text: #1f2933; --muted: #64748b; --line: #e2e8f0;
+  --side: #1e293b; --side-text: #cbd5e1; --accent: #2563eb; --accent-text: #fff;
+  --danger: #c81e1e; --sale: #2563eb; --buy: #f59e0b; --field: #fff;
+  --radius: 10px; --shadow: 0 1px 3px #0000001f;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0f141b; --panel: #19212c; --text: #e5e9f0; --muted: #94a3b8; --line: #2c3847;
+  --side: #0a0e13; --side-text: #a8b3c2; --accent: #4f8cff; --accent-text: #08111f;
+  --danger: #ff7b7b; --sale: #4f8cff; --buy: #f5b942; --field: #111821; --shadow: none;
+  color-scheme: dark;
+}
+:root[data-theme="xp"] {
+  --bg: #ece9d8; --panel: #fff; --text: #000; --muted: #444; --line: #d6d2c2;
+  --side: #6b8ee0; --side-text: #fff; --accent: #0a55d6; --accent-text: #fff;
+  --danger: #c00; --sale: #2f6fe0; --buy: #3c9a34; --field: #fff; --radius: 8px; --shadow: 2px 3px 8px #0005;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Malgun Gothic", system-ui, sans-serif; font-size: 14px; background: var(--bg); color: var(--text); }
+#app { display: flex; min-height: 100vh; }
+aside { width: 200px; flex: none; background: var(--side); color: var(--side-text); padding: 16px 10px; display: flex; flex-direction: column; gap: 16px; }
+aside h1 { font-size: 18px; margin: 0 8px; color: #fff; }
+nav { display: flex; flex-direction: column; gap: 3px; }
+nav button { text-align: left; background: transparent; border: 0; color: inherit; padding: 9px 12px; }
+nav button.on { background: var(--accent); color: var(--accent-text); font-weight: bold; }
+.side-foot { margin-top: auto; display: flex; flex-direction: column; gap: 8px; font-size: 12px; }
+.side-foot label { color: inherit; }
+.content { flex: 1; min-width: 0; padding: 20px; max-width: 1200px; }
+
+.card { background: var(--panel); border-radius: var(--radius); padding: 16px; margin-bottom: 16px; box-shadow: var(--shadow); overflow-x: auto; }
+h2 { font-size: 15px; margin: 0 0 12px; }
+input, select, button { font: inherit; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--field); color: var(--text); }
+button { cursor: pointer; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+button:disabled { opacity: .5; cursor: default; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; margin-bottom: 8px; }
+.row .spacer { flex: 1; }
+label { display: flex; flex-direction: column; font-size: 12px; gap: 3px; color: var(--muted); }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 8px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+th { color: var(--muted); font-weight: bold; }
+.num { text-align: right; }
+.low { color: var(--danger); font-weight: bold; }
+.muted { color: var(--muted); }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.stats .card { margin: 0; }
+.stats b { display: block; font-size: 22px; margin-top: 6px; }
+.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+.bars { display: flex; gap: 10px; align-items: flex-end; height: 170px; }
+.bars .month { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; gap: 4px; font-size: 12px; }
+.bars .pair { display: flex; gap: 3px; align-items: flex-end; height: 140px; }
+.bars i { width: 14px; border-radius: 3px 3px 0 0; }
+.sale { background: var(--sale); }
+.buy { background: var(--buy); }
+.legend i { display: inline-block; width: 10px; height: 10px; margin: 0 4px 0 12px; }
+.rank { display: grid; grid-template-columns: 90px 1fr auto; gap: 8px; align-items: center; margin-bottom: 8px; }
+.rank i { display: block; height: 14px; border-radius: 3px; }
+
+#msg { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #1f2933; color: #fff; padding: 10px 18px; border-radius: 6px; max-width: 90%; z-index: 10; }
+[hidden] { display: none !important; }
+
+/* ── Windows XP (Luna) ─────────────────────────────── */
+[data-theme="xp"] body { font-family: Tahoma, "Malgun Gothic", sans-serif; font-size: 13px; background: linear-gradient(#5a8edc, #9dc0f0 55%, #6fae45 75%, #4c8a2c) fixed; }
+[data-theme="xp"] aside { background: linear-gradient(90deg, #7ba2e7, #6375d6); margin: 10px 0 10px 10px; border-radius: 8px; }
+[data-theme="xp"] aside h1 { text-shadow: 1px 1px 2px #0008; }
+[data-theme="xp"] nav { background: #d6dff7; border-radius: 6px; padding: 6px; color: #215dc6; }
+[data-theme="xp"] nav button.on { background: #316ac5; color: #fff; border-radius: 3px; }
+[data-theme="xp"] .card { background: #ece9d8; border: 3px solid #0855dd; border-top: 0; padding: 12px; }
+[data-theme="xp"] .card > h2 { margin: -12px -12px 12px; padding: 6px 10px; color: #fff; text-shadow: 1px 1px 1px #0a246a; background: linear-gradient(#0a5ff0, #3a93ff 8%, #0058e6 40%, #0066ff 88%, #003dcc); border-radius: 5px 5px 0 0; }
+[data-theme="xp"] table { background: #fff; }
+[data-theme="xp"] th { background: #ebeadb; border-bottom: 2px solid #cbc7b8; color: #000; }
+[data-theme="xp"] button:not(nav button) { background: linear-gradient(#fff, #ecebe5 85%, #d6d0c5); border: 1px solid #003c74; border-radius: 3px; color: #000; }
+[data-theme="xp"] button:not(nav button):hover:enabled { box-shadow: inset 0 0 0 2px #f8b636; }
+[data-theme="xp"] button.primary:not(nav button) { box-shadow: inset 0 0 0 2px #89ade4; font-weight: bold; }
+[data-theme="xp"] input, [data-theme="xp"] select { border: 1px solid #7f9db9; border-radius: 0; }
+[data-theme="xp"] .stats .card { background: #ffffe1; border: 1px solid #000; border-radius: 6px; }
+
+#quick input { flex: 1; min-width: 220px; }
+.win-btns, #taskbar { display: none; }
+.login { max-width: 360px; margin: 60px auto; }
+.greeting { font-size: 17px; font-weight: bold; }
+.login form { display: flex; flex-direction: column; gap: 10px; }
+.code { font: bold 28px Consolas, monospace; letter-spacing: 4px; text-align: center; user-select: all; }
+
+/* 문장 입력 확인 창 */
+dialog { width: min(640px, 94vw); padding: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); color: var(--text); box-shadow: 0 10px 40px #0006; }
+dialog::backdrop { background: #0006; }
+dialog h2 { padding: 12px 16px; margin: 0; border-bottom: 1px solid var(--line); }
+dialog form { padding: 14px 16px; }
+dialog .scroll { overflow-x: auto; }
+dialog table { margin-bottom: 10px; }
+dialog .total { font-size: 17px; text-align: right; }
+dialog .buttons { justify-content: flex-end; margin: 12px 0 0; }
+.badge { font-size: 11px; background: #fff6cc; color: #3d2f00; border: 1px solid #d9a400; border-radius: 4px; padding: 1px 5px; }
+.typo { border: 1px solid #d9a400; background: #fff6cc; color: #3d2f00; border-radius: 6px; padding: 10px; margin-bottom: 10px; }
+.typo ul { margin: 6px 0; padding-left: 20px; }
+[data-theme="xp"] dialog { background: #ece9d8; border: 3px solid #0855dd; border-top: 0; }
+[data-theme="xp"] dialog h2 { color: #fff; border: 0; padding: 7px 10px; background: linear-gradient(#0a5ff0, #3a93ff 8%, #0058e6 40%, #0066ff 88%, #003dcc); }
+
+/* 창 버튼과 작업 표시줄 (윈도우 테마 공통, 모양 기본값은 XP) */
+[data-windows] .card { position: relative; }
+[data-windows] .card > h2 { padding-right: 80px; }
+[data-windows] .win-btns { display: flex; gap: 2px; position: absolute; top: 4px; right: 5px; }
+[data-windows] .win-btns button:not(nav button) { width: 21px; height: 21px; padding: 0; line-height: 1; font: bold 13px Tahoma, sans-serif; color: #fff; border: 1px solid #fff; border-radius: 3px; background: linear-gradient(135deg, #7aa7ff, #1c4fd6); }
+[data-windows] .win-btns button.close:not(nav button) { background: linear-gradient(135deg, #f0a088, #c6320f); }
+[data-windows] .win-min, [data-windows] .win-closed { display: none; }
+[data-windows] .card.win-max { position: fixed; inset: 0 0 32px 0; margin: 0; z-index: 5; overflow: auto; border-radius: 0; }
+[data-windows] .win-max > h2 { border-radius: 0; }
+[data-windows] #app { padding-bottom: 32px; }
+[data-windows] #taskbar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; height: 32px; z-index: 6; gap: 6px; align-items: stretch; background: linear-gradient(#3f8cf3, #245edb 15%, #245edb 85%, #1941a5); }
+[data-windows] #taskbar .start { cursor: pointer; border: 0; display: flex; align-items: center; padding: 0 18px; color: #fff; font: italic bold 17px Tahoma, "Malgun Gothic", sans-serif; text-shadow: 1px 1px 2px #0008; background: linear-gradient(#5eb25e, #2f8a2f 50%, #3c973c); border-radius: 0 12px 12px 0; }
+[data-windows] #tasks { display: flex; gap: 4px; padding: 4px 0; overflow-x: auto; }
+[data-windows] #tasks button:not(nav button) { background: #3c81f3; color: #fff; border-color: #1941a5; padding: 0 12px; white-space: nowrap; }
+
+/* ── Windows 98 ─────────────────────────────────── */
+[data-theme="win98"] {
+  --bg: #008080; --panel: #c0c0c0; --text: #000; --muted: #333; --line: #808080;
+  --side: #c0c0c0; --side-text: #000; --accent: #000080; --accent-text: #fff;
+  --danger: #a00000; --sale: #000080; --buy: #008000; --field: #fff; --radius: 0; --shadow: none;
+}
+[data-theme="win98"] body { font-family: "MS Sans Serif", Tahoma, "Malgun Gothic", sans-serif; font-size: 13px; background: #008080; }
+[data-theme="win98"] aside, [data-theme="win98"] .card, [data-theme="win98"] dialog { background: #c0c0c0; border: 2px solid; border-color: #fff #404040 #404040 #fff; border-radius: 0; box-shadow: inset -1px -1px #808080, inset 1px 1px #dfdfdf; }
+[data-theme="win98"] aside { margin: 10px 0 10px 10px; padding: 8px; }
+[data-theme="win98"] aside h1 { color: #fff; background: linear-gradient(90deg, #000080, #1084d0); margin: 0; padding: 4px 8px; font-size: 15px; }
+[data-theme="win98"] nav button { border-radius: 0; }
+[data-theme="win98"] .card { padding: 12px; }
+[data-theme="win98"] .card > h2, [data-theme="win98"] dialog h2 { margin: -9px -9px 12px; padding: 3px 80px 3px 6px; font-size: 13px; color: #fff; background: linear-gradient(90deg, #000080, #1084d0); border: 0; }
+[data-theme="win98"] dialog h2 { margin: 3px; padding: 3px 6px; }
+[data-theme="win98"] table { background: #fff; }
+[data-theme="win98"] th { background: #c0c0c0; color: #000; border: 1px solid; border-color: #fff #404040 #404040 #fff; }
+[data-theme="win98"] input, [data-theme="win98"] select { border: 2px solid; border-color: #404040 #fff #fff #404040; border-radius: 0; }
+[data-theme="win98"] button:not(nav button) { background: #c0c0c0; color: #000; border: 2px solid; border-color: #fff #000 #000 #fff; border-radius: 0; box-shadow: inset -1px -1px #808080; }
+[data-theme="win98"] button:not(nav button):active:enabled { border-color: #000 #fff #fff #000; }
+[data-theme="win98"] .bars i, [data-theme="win98"] .rank i { border-radius: 0; }
+[data-theme="win98"] .win-btns { top: 5px; right: 6px; }
+[data-theme="win98"] .win-btns button:not(nav button), [data-theme="win98"] .win-btns button.close:not(nav button) { width: 17px; height: 16px; font-size: 11px; color: #000; background: #c0c0c0; border-radius: 0; border: 1px solid; border-color: #fff #000 #000 #fff; }
+[data-theme="win98"] .card.win-max { inset: 0 0 32px 0; }
+[data-theme="win98"] #taskbar { background: #c0c0c0; border-top: 2px solid #fff; padding: 2px; }
+[data-theme="win98"] #taskbar .start { color: #000; text-shadow: none; font: bold 13px "MS Sans Serif", Tahoma, "Malgun Gothic", sans-serif; background: #c0c0c0; border: 2px solid; border-color: #fff #000 #000 #fff; border-radius: 0; padding: 0 10px; }
+[data-theme="win98"] #tasks { padding: 0; }
+[data-theme="win98"] #tasks button:not(nav button) { background: #c0c0c0; color: #000; border-color: #fff #000 #000 #fff; }
+
+/* ── Windows 7 (Aero) ───────────────────────────── */
+[data-theme="win7"] {
+  --bg: #3a6ea5; --panel: #fff; --text: #1a1a1a; --muted: #55606e; --line: #d5dfe5;
+  --side: #dbe8f7; --side-text: #1e395b; --accent: #2f7fd0; --accent-text: #fff;
+  --danger: #c0262c; --sale: #2f7fd0; --buy: #6fb23a; --field: #fff; --radius: 7px; --shadow: 0 4px 16px #0006;
+}
+[data-theme="win7"] body { font-family: "Segoe UI", "Malgun Gothic", sans-serif; background: radial-gradient(circle at 50% 35%, #7fc4ee, #1d6fb8 55%, #0b3a6e) fixed; }
+[data-theme="win7"] aside { margin: 10px 0 10px 10px; border-radius: 8px; background: #e8f1fbd9; border: 1px solid #fff; box-shadow: 0 0 0 1px #0005, 0 4px 16px #0005; backdrop-filter: blur(8px); }
+[data-theme="win7"] aside h1 { color: #1e395b; }
+[data-theme="win7"] nav button { border: 1px solid transparent; }
+[data-theme="win7"] nav button:hover { border-color: #b8d6fb; background: #eaf4ff; color: #1e395b; }
+[data-theme="win7"] nav button.on { background: linear-gradient(#dcebfd, #c1dbfc); border-color: #7da2ce; color: #000; }
+[data-theme="win7"] .card, [data-theme="win7"] dialog { border: 6px solid #b9d1eacc; border-top: 0; box-shadow: 0 0 0 1px #0007, 0 6px 18px #0006; border-radius: 7px; }
+[data-theme="win7"] .card > h2, [data-theme="win7"] dialog h2 { margin: -16px -16px 14px; padding: 7px 100px 7px 12px; font-weight: 600; color: #000; text-shadow: 0 0 8px #fff, 0 0 8px #fff; background: linear-gradient(#dfeaf7, #b9d1ea 50%, #a9c5e4 51%, #b9d1ea); border: 0; }
+[data-theme="win7"] dialog h2 { margin: 0; }
+[data-theme="win7"] .stats .card { border: 1px solid #fff; background: linear-gradient(#fff, #e6f0fb); }
+[data-theme="win7"] th { background: linear-gradient(#fff, #f1f5f9); }
+[data-theme="win7"] input, [data-theme="win7"] select { border: 1px solid #abadb3; border-radius: 2px; }
+[data-theme="win7"] button:not(nav button) { background: linear-gradient(#f2f2f2, #ebebeb 50%, #ddd 51%, #cfcfcf); border: 1px solid #707070; border-radius: 3px; color: #000; }
+[data-theme="win7"] button:not(nav button):hover:enabled { background: linear-gradient(#eaf6fd, #d9f0fc 50%, #bee6fd 51%, #a7d9f5); border-color: #3c7fb1; }
+[data-theme="win7"] button.primary:not(nav button) { box-shadow: inset 0 0 0 1px #3cc8ff; }
+[data-theme="win7"] .win-btns { top: 0; right: 4px; gap: 0; }
+[data-theme="win7"] .win-btns button:not(nav button) { width: 28px; height: 20px; color: #1e2b3a; border: 1px solid #5f7185; border-radius: 0 0 4px 4px; background: linear-gradient(#e8f0f8, #c3d4e6 50%, #a7bfd8 51%, #c3d6ea); }
+[data-theme="win7"] .win-btns button.close:not(nav button) { width: 44px; color: #fff; background: linear-gradient(#e7a99f, #d0685a 50%, #b23422 51%, #c75b48); }
+[data-theme="win7"] .card.win-max { inset: 0 0 40px 0; border-radius: 0; }
+[data-theme="win7"] #app { padding-bottom: 40px; }
+[data-theme="win7"] #taskbar { height: 40px; align-items: center; background: linear-gradient(#5d7f9fe6, #1f3a57f2 50%, #14283ef2); border-top: 1px solid #a9c4dd; backdrop-filter: blur(8px); padding-left: 6px; }
+[data-theme="win7"] #taskbar .start { width: 34px; height: 34px; padding: 0; justify-content: center; font: bold 11px "Segoe UI", "Malgun Gothic", sans-serif; border-radius: 50%; background: radial-gradient(circle at 50% 30%, #bfe6ff, #2f86d6 55%, #0d3f7a); box-shadow: 0 0 6px #7fd0ff; }
+[data-theme="win7"] #tasks button:not(nav button) { height: 30px; color: #fff; background: #ffffff2e; border: 1px solid #ffffff80; border-radius: 3px; }
+
+/* 창 크기 조절: 오른쪽 아래 모서리를 드래그 */
+[data-windows] .card[data-win] { resize: both; overflow: auto; min-width: 260px; min-height: 90px; max-width: 100%; }
+[data-windows] .card[data-win] > h2 { position: relative; z-index: 1; }
+[data-windows] .win-btns { z-index: 2; }
+[data-windows] .charts { display: flex; flex-wrap: wrap; align-items: flex-start; }
+[data-windows] .charts .card { width: calc(50% - 8px); min-width: 320px; }
+[data-windows] .card.win-max { resize: none; width: auto !important; height: auto !important; max-width: none; }
+:root:not([data-windows]) .card { width: auto !important; height: auto !important; }
+
+/* 환율 칸: 바탕화면 위에서도 읽히도록 배경을 줌 */
+#fx { margin-bottom: 16px; }
+#fx .stats { margin-bottom: 4px; }
+#fx > .muted { display: inline-block; padding: 2px 8px; background: var(--panel); border-radius: 4px; }
+#fx a { color: inherit; }
+
+/* 목록 페이지 넘기기 */
+.pager { flex-wrap: wrap; gap: 4px; justify-content: center; }
+
+/* 시작 메뉴와 게임 (윈도우 테마에서만) */
+#startMenu, .game { display: none; }
+[data-windows] #startMenu:not([hidden]) { display: block; position: fixed; left: 0; bottom: 32px; z-index: 8; min-width: 180px; padding: 6px; background: var(--panel); border: 2px solid var(--accent); }
+[data-theme="win7"] #startMenu:not([hidden]) { bottom: 40px; }
+[data-windows] #startMenu button { width: 100%; text-align: left; }
+[data-windows] .game:not([hidden]) { display: block; position: fixed; z-index: 7; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(420px, 94vw); max-height: calc(100vh - 90px); overflow: auto; background: var(--panel); color: var(--text); border: 3px solid var(--accent); box-shadow: 0 8px 30px #0008; }
+.game header { display: flex; justify-content: space-between; align-items: center; padding: 5px 8px; background: var(--accent); color: var(--accent-text); font-weight: bold; }
+.game .table { padding: 6px 14px; background: #0b6b2d; color: #fff; }
+.game .hand { display: flex; flex-wrap: wrap; gap: 6px; min-height: 66px; }
+#blackjack .playing { width: 46px; height: 64px; display: flex; flex-direction: column; justify-content: center; align-items: center; line-height: 1; font-weight: bold; font-size: 17px; background: #fff; color: #000; border-radius: 5px; border: 1px solid #333; }
+#blackjack .playing br { display: none; }
+#blackjack .playing.red { color: #c00; }
+#blackjack .playing.back { background: #1d3f8f; color: #fff; }
+.game .result { min-height: 20px; font-weight: bold; font-size: 16px; }
+[data-windows] #gostop:not([hidden]) { width: min(720px, 96vw); }
+#gostop p { margin: 6px 0 3px; }
+#gostop .hand { min-height: 52px; gap: 4px; }
+#gostop .hand.small { min-height: 34px; gap: 2px; }
+.game .hwatu { width: 40px; height: 52px; padding: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; background: #fff; color: #000; border: 2px solid #a11; border-radius: 4px; font: bold 13px sans-serif; }
+.game .hwatu small { font-size: 11px; }
+.game .hwatu.G { background: #ffe27a; }
+.game .hwatu.Y { background: #cfe8ff; }
+.game .hwatu.T { background: #ffd0d0; }
+.game .hwatu.back { background: #8f1d1d; color: #fff; }
+#gostop .small .hwatu { width: 30px; height: 34px; font-size: 10px; border-width: 1px; }
+#gostop .small .hwatu small { font-size: 9px; }
+.game button.hwatu.match { outline: 3px solid #fff; }
+.game button.hwatu:disabled { opacity: .7; }
+
+@media (max-width: 720px) {
+  [data-windows] .card[data-win], [data-windows] .charts .card { resize: none; min-width: 0; width: 100% !important; height: auto !important; }
+  #app { flex-direction: column; }
+  aside, [data-theme="xp"] aside, [data-theme="win98"] aside, [data-theme="win7"] aside { width: auto; margin: 0; border-radius: 0; }
+  nav, [data-theme="xp"] nav { flex-direction: row; flex-wrap: wrap; }
+  .content { padding: 10px; }
+  .charts { grid-template-columns: 1fr; }
+}
+
+/* ── PDF 내보내기(인쇄): 테마와 상관없이 흰 바탕의 표만 ── */
+#print { display: none; }
+@media print {
+  @page { margin: 14mm; }
+  html body { background: #fff !important; color: #000 !important; }
+  body > * { display: none !important; }
+  body > #print { display: block !important; }
+  #print h1 { font-size: 18px; margin: 0 0 4px; }
+  #print th, #print td { border: 1px solid #999; color: #000; background: none; padding: 5px 8px; white-space: normal; }
+  #print th.num, #print td.num { text-align: right; }
+  #print thead { display: table-header-group; }
+  #print tr { break-inside: avoid; }
+}
